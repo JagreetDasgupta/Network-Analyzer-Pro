@@ -1,0 +1,26 @@
+{
+  "network": {
+    "scan_interval": 1,
+    "device_scan_interval": 10,
+    "traffic_log_interval": 10,
+    "ping_timeout": 1,
+    "ping_count": 5,
+    "max_signal_history": 30
+  },
+  "ui": {
+    "window_title": "Network Analyzer Pro",
+    "window_width": 1200,
+    "window_height": 800,
+    "update_interval": 200,
+    "graph_update_interval": 1000
+  },
+  "logging": {
+    "level": "INFO",
+    "file_path": "logs/application.log",
+    "max_file_size": 10485760,
+    "backup_count": 5,
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  "data_dir": "data",
+  "assets_dir": "assets"
+}

@@ -1,0 +1,22 @@
+# Include all production requirements
+-r requirements.txt
+
+# Development Dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+pytest-qt>=4.2.0
+black>=22.0.0
+flake8>=5.0.0
+mypy>=1.0.0
+pre-commit>=2.20.0
+sphinx>=5.0.0
+sphinx-rtd-theme>=1.2.0
+
+# Testing GUI Applications
+pytest-xvfb>=2.0.0  # For headless GUI testing on Linux
+
+# Code Quality
+bandit>=1.7.0  # Security linting
+isort>=5.10.0  # Import sorting
+coverage>=6.0.0  # Coverage reporting
