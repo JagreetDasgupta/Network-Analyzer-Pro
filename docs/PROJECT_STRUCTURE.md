@@ -1,108 +1,97 @@
 # Network Analyzer Pro - Project Structure
 
+[← Back to README](../README.md) | [User Guide](USER_GUIDE.md) | [API Reference](API.md)
+
+---
+
+## 📑 Table of Contents
+1. [Overview](#overview)
+2. [Directory Structure](#directory-structure)
+3. [Module Descriptions](#module-descriptions)
+4. [Configuration System](#configuration-system)
+5. [Data Management](#data-management)
+6. [Threading Architecture](#threading-architecture)
+7. [Error Handling](#error-handling)
+8. [Testing Strategy](#testing-strategy)
+9. [Build and Deployment](#build-and-deployment)
+10. [Development Workflow](#development-workflow)
+11. [For Contributors](#for-contributors)
+12. [Navigation](#navigation)
+
+---
+
 ## Overview
 
-This document describes the formal project structure of Network Analyzer Pro, explaining the organization of files, modules, and their purposes.
+This document describes the formal project structure of Network Analyzer Pro, explaining the organization of files, modules, and their purposes. For a high-level summary, see the [Project Summary](../PROJECT_SUMMARY.md).
+
+---
 
 ## Directory Structure
 
+```mermaid
+graph TD;
+  A[Network-Analyzer-Pro] --> B[README.md]
+  A --> C[LICENSE]
+  A --> D[CHANGELOG.md]
+  A --> E[setup.py]
+  A --> F[requirements.txt]
+  A --> G[requirements-dev.txt]
+  A --> H[pyproject.toml]
+  A --> I[src/]
+  I --> I1[main.py]
+  I --> I2[network_analyzer/]
+  I2 --> I2a[core/]
+  I2a --> I2a1[network_monitor.py]
+  I2a --> I2a2[wifi_scanner.py]
+  I2a --> I2a3[device_scanner.py]
+  I2a --> I2a4[latency_monitor.py]
+  I2a --> I2a5[traffic_logger.py]
+  I2a --> I2a6[packet_analyzer.py]
+  I2a --> I2a7[report_generator.py]
+  I2 --> I2b[gui/]
+  I2b --> I2b1[main_window.py]
+  I2b --> I2b2[widgets/]
+  I2b --> I2b3[dialogs/]
+  I2 --> I2c[utils/]
+  I2c --> I2c1[config.py]
+  I2c --> I2c2[logger.py]
+  I2c --> I2c3[network_utils.py]
+  I2c --> I2c4[file_utils.py]
+  A --> J[assets/]
+  J --> J1[logos/]
+  A --> K[config/]
+  K --> K1[app_config.json]
+  K --> K2[network_config.json]
+  K --> K3[ui_config.json]
+  A --> L[data/]
+  L --> L1[traffic_log.csv]
+  L --> L2[device_cache.json]
+  L --> L3[reports/]
+  A --> M[logs/]
+  M --> M1[application.log]
+  M --> M2[network.log]
+  M --> M3[error.log]
+  A --> N[tests/]
+  N --> N1[test_config.py]
+  N --> N2[unit/]
+  N --> N3[integration/]
+  N --> N4[gui/]
+  A --> O[docs/]
+  O --> O1[API.md]
+  O --> O2[USER_GUIDE.md]
+  O --> O3[PROJECT_STRUCTURE.md]
+  O --> O4[CONTRIBUTING.md]
+  O --> O5[INSTALLATION.md]
+  O --> O6[TROUBLESHOOTING.md]
+  O --> O7[DEVELOPMENT.md]
+  A --> P[scripts/]
+  P --> P1[install.py]
+  P --> P2[build.py]
+  P --> P3[test.py]
+  P --> P4[deploy.py]
 ```
-Network-Analyzer-Pro/
-├── README.md                     # Main project documentation
-├── LICENSE                       # MIT License
-├── CHANGELOG.md                  # Version history and changes
-├── setup.py                      # Package installation script
-├── requirements.txt              # Production dependencies
-├── requirements-dev.txt          # Development dependencies
-├── .gitignore                    # Git ignore rules
-├── pyproject.toml               # Modern Python project configuration
-│
-├── src/                         # Source code directory
-│   ├── main.py                  # Application entry point
-│   └── network_analyzer/        # Main package
-│       ├── __init__.py          # Package initialization
-│       ├── app.py               # Main application class
-│       ├── core/                # Core functionality modules
-│       │   ├── __init__.py
-│       │   ├── network_monitor.py    # Main monitoring orchestrator
-│       │   ├── wifi_scanner.py       # WiFi scanning functionality
-│       │   ├── device_scanner.py     # Device discovery
-│       │   ├── latency_monitor.py    # Latency measurements
-│       │   ├── traffic_logger.py     # Network traffic logging
-│       │   ├── packet_analyzer.py    # Deep packet inspection
-│       │   └── report_generator.py   # PDF report generation
-│       ├── gui/                 # User interface modules
-│       │   ├── __init__.py
-│       │   ├── main_window.py        # Main application window
-│       │   ├── widgets/              # Custom GUI widgets
-│       │   │   ├── __init__.py
-│       │   │   ├── network_status.py
-│       │   │   ├── device_list.py
-│       │   │   ├── latency_panel.py
-│       │   │   └── signal_graph.py
-│       │   └── dialogs/              # Dialog windows
-│       │       ├── __init__.py
-│       │       ├── dpi_window.py
-│       │       ├── congestion_window.py
-│       │       └── traffic_window.py
-│       └── utils/               # Utility modules
-│           ├── __init__.py
-│           ├── config.py             # Configuration management
-│           ├── logger.py             # Logging setup
-│           ├── network_utils.py      # Network utility functions
-│           └── file_utils.py         # File operations
-│
-├── assets/                      # Static assets
-│   ├── logos/                   # Service logos
-│   │   ├── google.png
-│   │   ├── facebook.png
-│   │   ├── youtube.png
-│   │   ├── cloudflare.png
-│   │   ├── instagram.png
-│   │   ├── x.png
-│   │   └── gateway.png
-│   ├── icons/                   # Application icons
-│   └── themes/                  # UI themes (future)
-│
-├── config/                      # Configuration files
-│   ├── app_config.json          # Main application configuration
-│   ├── network_config.json      # Network-specific settings
-│   └── ui_config.json           # UI preferences
-│
-├── data/                        # Data storage
-│   ├── traffic_log.csv          # Network traffic logs
-│   ├── device_cache.json        # Cached device information
-│   └── reports/                 # Generated reports
-│
-├── logs/                        # Log files
-│   ├── application.log          # Main application log
-│   ├── network.log              # Network-specific logs
-│   └── error.log                # Error logs
-│
-├── tests/                       # Test suite
-│   ├── __init__.py
-│   ├── test_config.py           # Configuration tests
-│   ├── test_network_monitor.py  # Network monitoring tests
-│   ├── test_wifi_scanner.py     # WiFi scanner tests
-│   ├── unit/                    # Unit tests
-│   ├── integration/             # Integration tests
-│   └── gui/                     # GUI tests
-│
-├── docs/                        # Documentation
-│   ├── API.md                   # API documentation
-│   ├── USER_GUIDE.md            # User guide
-│   ├── CONTRIBUTING.md          # Contribution guidelines
-│   ├── INSTALLATION.md          # Installation instructions
-│   ├── TROUBLESHOOTING.md       # Troubleshooting guide
-│   ├── PROJECT_STRUCTURE.md     # This file
-│   └── DEVELOPMENT.md           # Development guide
-│
-└── scripts/                     # Utility scripts
-    ├── install.py               # Installation script
-    ├── build.py                 # Build script
-    ├── test.py                  # Test runner
-    └── deploy.py                # Deployment script
-```
+
+---
 
 ## Module Descriptions
 
@@ -231,6 +220,8 @@ Contains dialog windows for specific features:
   - Data serialization/deserialization
   - Backup and recovery functions
 
+---
+
 ## Configuration System
 
 ### Configuration Files
@@ -274,6 +265,8 @@ class Config:
     logging: LoggingConfig
 ```
 
+---
+
 ## Data Management
 
 ### Data Storage
@@ -305,6 +298,8 @@ Generated reports directory:
 4. **Display**: GUI modules display processed data
 5. **Export**: Reports and exports generated on demand
 
+---
+
 ## Threading Architecture
 
 ### Main Threads
@@ -323,6 +318,8 @@ Generated reports directory:
 - Proper cleanup on application exit
 - Exception handling in all threads
 
+---
+
 ## Error Handling
 
 ### Logging Strategy
@@ -339,6 +336,8 @@ Generated reports directory:
 - Errors logged with full stack traces
 - Graceful degradation when features unavailable
 - User-friendly error messages in GUI
+
+---
 
 ## Testing Strategy
 
@@ -357,6 +356,8 @@ Generated reports directory:
 - All public APIs tested
 - Error conditions tested
 
+---
+
 ## Build and Deployment
 
 ### Build Process
@@ -373,6 +374,8 @@ Generated reports directory:
 2. **Binary Distribution**: Compiled executables
 3. **Container**: Docker container deployment
 4. **Installer**: Platform-specific installers
+
+---
 
 ## Development Workflow
 
@@ -397,21 +400,19 @@ Generated reports directory:
 - Code comments for complex logic
 - Architecture decision records
 
-## Future Enhancements
+---
 
-### Planned Improvements
+## For Contributors
 
-1. **Web Interface**: Browser-based dashboard
-2. **Mobile App**: Companion mobile application
-3. **Cloud Integration**: Cloud-based analytics
-4. **Advanced Analytics**: Machine learning features
-5. **Multi-language**: Internationalization support
+- Follow the modular structure: add new features in the appropriate `core/`, `gui/`, or `utils/` subdirectory.
+- Use type hints and docstrings for all new code.
+- Add tests for new features in `tests/`.
+- Update documentation in `docs/` as needed.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
-### Extensibility
+---
 
-- Plugin architecture for custom features
-- API for third-party integrations
-- Configurable monitoring modules
-- Custom report templates
-
-This project structure provides a solid foundation for a professional network monitoring application with room for future growth and enhancement.
+## 🔗 Navigation
+- [← Back to README](../README.md)
+- [User Guide](USER_GUIDE.md)
+- [API Reference](API.md)

@@ -1,8 +1,30 @@
 # Network Analyzer Pro API Documentation
 
+[← Back to README](../README.md) | [User Guide](USER_GUIDE.md) | [Project Structure](PROJECT_STRUCTURE.md)
+
+---
+
+## 📑 Table of Contents
+1. [Overview](#overview)
+2. [Core Modules](#core-modules)
+3. [GUI Modules](#gui-modules)
+4. [Utility Modules](#utility-modules)
+5. [Usage Examples](#usage-examples)
+6. [Error Handling](#error-handling)
+7. [Thread Safety](#thread-safety)
+8. [Performance Considerations](#performance-considerations)
+9. [Platform Compatibility](#platform-compatibility)
+10. [Extending the API](#extending-the-api)
+11. [Dependencies](#dependencies)
+12. [Navigation](#navigation)
+
+---
+
 ## Overview
 
-This document provides detailed API documentation for the Network Analyzer Pro application, including all classes, methods, and their usage.
+This document provides detailed API documentation for the Network Analyzer Pro application, including all classes, methods, and their usage. For a high-level overview, see the [User Guide](USER_GUIDE.md).
+
+---
 
 ## Core Modules
 
@@ -11,7 +33,6 @@ This document provides detailed API documentation for the Network Analyzer Pro a
 The main orchestrator class that coordinates all network monitoring activities.
 
 #### Class: `NetworkMonitor`
-
 ```python
 class NetworkMonitor:
     def __init__(self, config: Config)
@@ -24,7 +45,6 @@ class NetworkMonitor:
 ```
 
 **Methods:**
-
 - `start()`: Starts all monitoring threads
 - `stop()`: Stops all monitoring threads and cleans up resources
 - `get_current_status()`: Returns current network status information
@@ -33,9 +53,6 @@ class NetworkMonitor:
 - `get_signal_history()`: Returns signal strength history and timestamps
 
 #### Class: `NetworkStatus`
-
-Data class containing current network information.
-
 ```python
 @dataclass
 class NetworkStatus:
@@ -56,12 +73,12 @@ class NetworkStatus:
     dns_servers: List[str] = None
 ```
 
-### WiFiScanner
+---
 
+### WiFiScanner
 Handles WiFi network scanning and information gathering.
 
 #### Class: `WiFiScanner`
-
 ```python
 class WiFiScanner:
     def __init__(self, config: NetworkConfig)
@@ -73,19 +90,18 @@ class WiFiScanner:
 ```
 
 **Methods:**
-
 - `scan_current_network()`: Scans and returns current WiFi network information
 - `get_location()`: Gets geographic location based on IP address
 - `get_isp()`: Gets Internet Service Provider information
 - `get_dns_servers()`: Gets configured DNS servers
 - `detect_wifi_standard()`: Determines WiFi standard from radio type
 
-### DeviceScanner
+---
 
+### DeviceScanner
 Discovers and identifies devices on the network.
 
 #### Class: `DeviceScanner`
-
 ```python
 class DeviceScanner:
     def __init__(self, config: NetworkConfig)
@@ -94,16 +110,15 @@ class DeviceScanner:
 ```
 
 **Methods:**
-
 - `scan_devices()`: Scans network for connected devices
 - `identify_device()`: Identifies device vendor from MAC address
 
-### LatencyMonitor
+---
 
+### LatencyMonitor
 Measures network latency to various targets.
 
 #### Class: `LatencyMonitor`
-
 ```python
 class LatencyMonitor:
     def __init__(self, config: NetworkConfig)
@@ -112,16 +127,15 @@ class LatencyMonitor:
 ```
 
 **Methods:**
-
 - `measure_latency()`: Measures ping and jitter to a specific target
 - `measure_service_latencies()`: Measures latency to predefined services
 
-### TrafficLogger
+---
 
+### TrafficLogger
 Logs network traffic statistics.
 
 #### Class: `TrafficLogger`
-
 ```python
 class TrafficLogger:
     def __init__(self, config: Config)
@@ -131,19 +145,18 @@ class TrafficLogger:
 ```
 
 **Methods:**
-
 - `start()`: Starts traffic logging
 - `stop()`: Stops traffic logging
 - `get_traffic_data()`: Returns historical traffic data
 
+---
+
 ## GUI Modules
 
 ### MainWindow
-
 The main application window and user interface.
 
 #### Class: `MainWindow`
-
 ```python
 class MainWindow:
     def __init__(self, root: tk.Tk, network_monitor: NetworkMonitor, config: Config)
@@ -154,20 +167,19 @@ class MainWindow:
 ```
 
 **Methods:**
-
 - `show()`: Displays the main window
 - `update_display()`: Updates all display elements with current data
 - `create_menu()`: Creates the application menu bar
 - `create_widgets()`: Creates and arranges GUI widgets
 
+---
+
 ## Utility Modules
 
 ### Config
-
 Configuration management for the application.
 
 #### Class: `Config`
-
 ```python
 @dataclass
 class Config:
@@ -176,25 +188,22 @@ class Config:
     logging: LoggingConfig
     data_dir: str = "data"
     assets_dir: str = "assets"
-    
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'Config'
     def to_dict(self) -> Dict[str, Any]
 ```
 
-#### Functions:
-
+**Functions:**
 ```python
 def load_config(config_path: Optional[Path] = None) -> Config
 def save_config(config: Config, config_path: Optional[Path] = None) -> bool
 ```
 
 ### Logger
-
 Logging configuration and management.
 
-#### Functions:
-
+**Functions:**
 ```python
 def setup_logging(
     log_level: str = "INFO",
@@ -206,10 +215,11 @@ def setup_logging(
 def get_logger(name: str) -> logging.Logger
 ```
 
+---
+
 ## Usage Examples
 
 ### Basic Usage
-
 ```python
 from network_analyzer.app import NetworkAnalyzerApp
 from network_analyzer.utils.config import load_config
@@ -223,7 +233,6 @@ app.run()
 ```
 
 ### Programmatic Network Monitoring
-
 ```python
 from network_analyzer.core.network_monitor import NetworkMonitor
 from network_analyzer.utils.config import load_config
@@ -253,7 +262,6 @@ finally:
 ```
 
 ### Custom Configuration
-
 ```python
 from network_analyzer.utils.config import Config, NetworkConfig, UIConfig, LoggingConfig
 
@@ -277,27 +285,33 @@ app = NetworkAnalyzerApp(config)
 app.run()
 ```
 
+---
+
 ## Error Handling
 
 All methods include proper error handling and logging. Exceptions are logged with full stack traces for debugging purposes.
 
 ### Common Exceptions
-
 - `NetworkScanError`: Raised when network scanning fails
 - `DeviceDiscoveryError`: Raised when device discovery fails
 - `ConfigurationError`: Raised when configuration is invalid
 - `PermissionError`: Raised when insufficient permissions for network operations
 
+---
+
 ## Thread Safety
 
 The NetworkMonitor class is thread-safe and uses locks to protect shared data structures. All getter methods return copies of data to prevent race conditions.
 
-## Performance Considerations
+---
 
+## Performance Considerations
 - Network scanning operations are performed in separate threads to avoid blocking the UI
 - Signal history is limited to prevent memory growth
 - Device scanning intervals can be adjusted based on network size
 - Logging levels can be adjusted to reduce I/O overhead
+
+---
 
 ## Platform Compatibility
 
@@ -311,12 +325,30 @@ The NetworkMonitor class is thread-safe and uses locks to protect shared data st
 - Some features may require root privileges
 - Uses standard Unix network tools
 
+---
+
+## Extending the API
+
+- Add new modules in `src/network_analyzer/core/` or `utils/`.
+- Follow the modular design and use type hints and docstrings.
+- Register new features in the main application class.
+- Add tests in `tests/` for new modules.
+- Document new APIs in this file.
+
+---
+
 ## Dependencies
 
 See `requirements.txt` for a complete list of dependencies. Key dependencies include:
-
 - `scapy`: Packet capture and analysis
 - `psutil`: System and network information
 - `matplotlib`: Real-time graphing
 - `tkinter`: GUI framework
 - `requests`: HTTP requests for external services
+
+---
+
+## 🔗 Navigation
+- [← Back to README](../README.md)
+- [User Guide](USER_GUIDE.md)
+- [Project Structure](PROJECT_STRUCTURE.md)
